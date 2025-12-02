@@ -35,9 +35,9 @@
     <img src='https://img.shields.io/badge/HuggingFace-Model-blue?logo=huggingface' />
   </a>
   <br/>
-  <!--a href='https://modelscope.cn/studios/IndexTeam/IndexTTS-Demo'>
+  <a href='https://modelscope.cn/studios/IndexTeam/IndexTTS-2-Demo'>
     <img src='https://img.shields.io/badge/ModelScope-Demo-purple?logo=modelscope'/>
-  </a-->
+  </>
   <a href='https://modelscope.cn/models/IndexTeam/IndexTTS-2'>
     <img src='https://img.shields.io/badge/ModelScope-Model-purple?logo=modelscope'/>
   </a>
@@ -76,11 +76,17 @@ Finally, experimental results on multiple datasets show that IndexTTS2 outperfor
 
 ### Contact
 
-QQ Group：553460296(No.1) 663272642(No.4)  \
+QQ Group：663272642(No.4) 1013410623(No.5)  \
 Discord：https://discord.gg/uT32E7KDmy  \
 Email：indexspeech@bilibili.com  \
 You are welcome to join our community! 🌏  \
 欢迎大家来交流讨论！
+
+> [!CAUTION]
+> Thank you for your support of the bilibili indextts project!
+> Please note that the **only official channel** maintained by the core team is: [https://github.com/index-tts/index-tts](https://github.com/index-tts/index-tts).
+> ***Any other websites or services are not official***, and we cannot guarantee their security, accuracy, or timeliness.
+> For the latest updates, please always refer to this official repository.
 
 
 ## 📣 Updates
@@ -168,7 +174,8 @@ git lfs pull  # download large repository files
 4. Install required dependencies:
 
 We use `uv` to manage the project's dependency environment. The following command
-will install the correct versions of all dependencies into your `.venv` directory:
+will *automatically* create a `.venv` project-directory and then installs the correct
+versions of Python and all required dependencies:
 
 ```bash
 uv sync --all-extras
@@ -202,12 +209,12 @@ uv sync --all-extras --default-index "https://mirrors.tuna.tsinghua.edu.cn/pypi/
 > please ensure that you have installed NVIDIA's [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit)
 > version **12.8** (or newer) on your system.
 
-5. Download the required models:
+5. Download the required models via [uv tool](https://docs.astral.sh/uv/guides/tools/#installing-tools):
 
 Download via `huggingface-cli`:
 
 ```bash
-uv tool install "huggingface_hub[cli]"
+uv tool install "huggingface-hub[cli,hf_xet]"
 
 hf download IndexTeam/IndexTTS-2 --local-dir=checkpoints
 ```
@@ -220,13 +227,15 @@ uv tool install "modelscope"
 modelscope download --model IndexTeam/IndexTTS-2 --local_dir checkpoints
 ```
 
+> [!IMPORTANT]
+> If the commands above aren't available, please carefully read the `uv tool`
+> output. It will tell you how to add the tools to your system's path.
+
 > [!NOTE]
 > In addition to the above models, some small models will also be automatically
 > downloaded when the project is run for the first time. If your network environment
 > has slow access to HuggingFace, it is recommended to execute the following
 > command before running the code:
-> 
-> 除了以上模型外，项目初次运行时还会自动下载一些小模型，如果您的网络环境访问HuggingFace的速度较慢，推荐执行：
 > 
 > ```bash
 > export HF_ENDPOINT="https://hf-mirror.com"
@@ -271,6 +280,10 @@ Have fun!
 > make it slower. The performance impact is highly dependent on your specific
 > hardware, drivers and operating system. Please try with and without it,
 > to discover what works best on your personal system.
+> 
+> Lastly, be aware that *all* `uv` commands will **automatically activate** the correct
+> per-project virtual environments. Do *not* manually activate any environments
+> before running `uv` commands, since that could lead to dependency conflicts!
 
 
 #### 📝 Using IndexTTS2 in Python
@@ -363,6 +376,18 @@ emo_text = "你吓死我了！你是鬼吗？"
 tts.infer(spk_audio_prompt='examples/voice_12.wav', text=text, output_path="gen.wav", emo_alpha=0.6, use_emo_text=True, emo_text=emo_text, use_random=False, verbose=True)
 ```
 
+> [!TIP]
+> **Pinyin Usage Notes:**
+> 
+> IndexTTS2 still supports mixed modeling of Chinese characters and Pinyin.
+> When you need precise pronunciation control, please provide text with specific Pinyin annotations to activate the Pinyin control feature.
+> Note that Pinyin control does not work for every possible consonant–vowel combination; only valid Chinese Pinyin cases are supported.
+> For the full list of valid entries, please refer to `checkpoints/pinyin.vocab`.
+>
+> Example:
+> ```
+> 之前你做DE5很好，所以这一次也DEI3做DE2很好才XING2，如果这次目标完成得不错的话，我们就直接打DI1去银行取钱。
+> ```
 
 ### Legacy: IndexTTS1 User Guide
 
@@ -382,7 +407,7 @@ or visit the IndexTTS1 repository at <a href="https://github.com/index-tts/index
 
 ## Our Releases and Demos
 
-### IndexTTS2: [[Paper]](https://arxiv.org/abs/2506.21619); [[Demo]](https://index-tts.github.io/index-tts2.github.io/); [[HuggingFace]](https://huggingface.co/spaces/IndexTeam/IndexTTS-2-Demo)
+### IndexTTS2: [[Paper]](https://arxiv.org/abs/2506.21619); [[Demo]](https://index-tts.github.io/index-tts2.github.io/); [[ModelScope]](https://modelscope.cn/studios/IndexTeam/IndexTTS-2-Demo); [[HuggingFace]](https://huggingface.co/spaces/IndexTeam/IndexTTS-2-Demo)
 
 ### IndexTTS1: [[Paper]](https://arxiv.org/abs/2502.05512); [[Demo]](https://index-tts.github.io/); [[ModelScope]](https://modelscope.cn/studios/IndexTeam/IndexTTS-Demo); [[HuggingFace]](https://huggingface.co/spaces/IndexTeam/IndexTTS)
 
@@ -396,6 +421,31 @@ or visit the IndexTTS1 repository at <a href="https://github.com/index-tts/index
 5. [icefall](https://github.com/k2-fsa/icefall)
 6. [maskgct](https://github.com/open-mmlab/Amphion/tree/main/models/tts/maskgct)
 7. [seed-vc](https://github.com/Plachtaa/seed-vc)
+
+## Contributors in Bilibili
+We sincerely thank colleagues from different roles at Bilibili, whose combined efforts made the IndexTTS series possible.
+
+### Core Authors
+ - **Wei Deng** - Core author; Initiated the IndexTTS project, led the development of the IndexTTS1 data pipeline, model architecture design and training, as well as iterative optimization of the IndexTTS series of models, focusing on fundamental capability building and performance optimization.
+ - **Siyi Zhou** – Core author; in IndexTTS2, led model architecture design and training pipeline optimization, focusing on key features such as multilingual and emotional synthesis.
+ - **Jingchen Shu** - Core author; worked on overall architecture design, cross-lingual modeling solutions, and training strategy optimization, driving model iteration.
+ - **Xun Zhou** - Core author; worked on cross-lingual data processing and experiments, explored multilingual training strategies, and contributed to audio quality improvement and stability evaluation.
+ - **Jinchao Wang** - Core author; worked on model development and deployment, building the inference framework and supporting system integration.
+ - **Yiquan Zhou** - Core author; contributed to model experiments and validation, and proposed and implemented text-based emotion control.
+ - **Yi He** - Core author; contributed to model experiments and validation.
+ - **Lu Wang** – Core author; worked on data processing and model evaluation, supporting model training and performance verification.
+
+### Technical Contributors
+ - **Yining Wang** - Supporting contributor; contributed to open-source code implementation and maintenance, supporting feature adaptation and community release.
+ - **Yong Wu** - Supporting contributor; worked on data processing and experimental support, ensuring data quality and efficiency for model training and iteration.
+ - **Yaqin Huang** – Supporting contributor; contributed to systematic model evaluation and effect tracking, providing feedback to support iterative improvements.
+ - **Yunhan Xu** – Supporting contributor; provided guidance in recording and data collection, while also offering feedback from a product and operations perspective to improve usability and practical application.
+ - **Yuelang Sun** – Supporting contributor; provided professional support in audio recording and data collection, ensuring high-quality data for model training and evaluation.
+ - **Yihuang Liang** - Supporting contributor; worked on systematic model evaluation and project promotion, helping IndexTTS expand its reach and engagement.
+
+### Technical Guidance
+ - **Huyang Sun** - Provided strong support for the IndexTTS project, ensuring strategic alignment and resource backing.
+ - **Bin Xia** - Contributed to the review, optimization, and follow-up of technical solutions, focusing on ensuring model effectiveness.
 
 
 ## 📚 Citation
